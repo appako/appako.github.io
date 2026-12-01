@@ -12,7 +12,7 @@ export const LinkEmail: FC<LinkEmailProps> = ({ email }) => {
 export type LinkPhoneProps = { phone: string };
 export const LinkPhone: FC<LinkPhoneProps> = ({ phone }) => {
   return (
-    <a href={`tel:${phone}`} className="hover:underline text-blue-300">
+    <a href={`tel:${phone.replace(/\s/g, '')}`} className="hover:underline text-blue-300">
       {phone}
     </a>
   );

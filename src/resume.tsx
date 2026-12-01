@@ -2,6 +2,7 @@ import { FC } from 'react';
 import { Details } from './views/details';
 import { Download } from './views/download';
 import { General } from './views/general';
+import { PrintHeader } from './views/header';
 import { Hobbies } from './views/hobbies';
 import { Languages } from './views/languages';
 import { Links } from './views/links';
@@ -18,272 +19,216 @@ import { MainWrapper } from './wrappers/main.wrapper';
 import { PageWrapper } from './wrappers/page.wrapper';
 import { Sidebar } from './wrappers/sidebar.wrapper';
 
+const person = {
+  firstName: 'Vladyslav',
+  lastName: 'Koliesnikov',
+  job: 'Senior Full Stack Developer',
+  photo: 'photo.png',
+};
+const contacts = { country: 'Ukraine', phone: '+380 66 444 8780', email: 'appako2603@gmail.com' };
+const links = ['https://appako.github.io', 'https://github.com/appako', 'https://linkedin.com/in/koliesnikov'];
+
 export const Resume: FC = () => {
   return (
     <PageWrapper>
       <ContentWrapper>
         <Sidebar>
-          <General firstName="Vladyslav" lastName="Koliesnikov" job="Full Stack Developer" photo="photo.png" />
-          <Details country="Ukraine" phone="380664448780" email="appako2603@gmail.com" />
-          <Links
-            links={['https://appako.github.io', 'https://github.com/appako', 'https://linkedin.com/in/koliesnikov']}
-          />
+          <General {...person} />
+          <Details {...contacts} />
+          <Links links={links} />
           <Languages
             languages={[
-              { name: 'Ukrainian', level: 5 },
-              { name: 'Russian', level: 5 },
-              { name: 'English', level: 2 },
+              { name: 'Ukrainian (native)', level: 5 },
+              { name: 'Russian (fluent)', level: 5 },
+              { name: 'English (intermediate)', level: 2 },
             ]}
           />
           <Hobbies>Travel, Snowboarding, Hiking, Automotive & Motorcycling</Hobbies>
         </Sidebar>
         <MainWrapper>
+          <PrintHeader
+            {...person}
+            {...contacts}
+            links={links}
+            languages="Ukrainian — native · Russian — fluent · English — intermediate"
+          />
           <SectionWrapper>
             <SectionName>Profile</SectionName>
             <SectionContent>
               Senior Full Stack Developer with 10+ years of commercial experience building production web and mobile
-              applications with <strong>TypeScript, Node.js, React</strong>.
-            </SectionContent>
-            <SectionContent>
-              Experienced across the full development lifecycle, from frontend and backend development to architecture,
-              infrastructure and third-party integrations. Currently responsible for backend architecture and technical
-              decisions while actively developing React Native applications.
+              products with <strong>TypeScript, Node.js, NestJS, React and React Native</strong>. Owns features end to
+              end, from database and API design, queues and integrations to mobile and web UI and CI/CD. Works daily
+              with AI coding agents (Claude Code, MCP) in a spec → plan → implementation workflow. Most recently the
+              sole backend developer of a consumer social app that grew from ~8k to ~27k active users. Background in
+              embedded electronics, so I think about the whole system, from data to interface.
             </SectionContent>
           </SectionWrapper>
 
           <SectionWrapper>
             <SectionName>Core Skills</SectionName>
             <SectionContent>
-              <strong>Backend:</strong> Node.js, NestJS, Express, PostgreSQL, MongoDB, Redis, BullMQ
+              <strong>Backend:</strong> Node.js, NestJS, Express, Hono, tRPC, REST, GraphQL, WebSocket, SSE
             </SectionContent>
             <SectionContent>
-              <strong>Frontend:</strong> React, React Native, Next.js, MobX, React Query, Leaflet
+              <strong>Data:</strong> PostgreSQL, MongoDB, MySQL, Redis, BullMQ, TypeORM, Drizzle
             </SectionContent>
             <SectionContent>
-              <strong>Infrastructure & Testing:</strong> Docker, CI/CD, AWS, Jest, Webpack, OpenAPI
+              <strong>Frontend & Mobile:</strong> React, React Native, Expo, Next.js, MobX, TanStack Query, Material UI,
+              Tailwind, Leaflet
+            </SectionContent>
+            <SectionContent>
+              <strong>Infrastructure:</strong> Docker, GitHub Actions, AWS, Azure, Sentry, OpenAPI + Orval
+            </SectionContent>
+            <SectionContent>
+              <strong>Integrations:</strong> Amazon Creators API, Rakuten, WhatsApp Business, Google Maps, Firebase /
+              FCM, Telegram Bot API, LiqPay, Slack, Crowdin
             </SectionContent>
           </SectionWrapper>
 
           <SectionWrapper>
-            <SectionName>Projects</SectionName>
-            <SectionTitle>Aromoshelf, Full Stack Developer</SectionTitle>
+            <SectionName>Experience</SectionName>
+            <SectionTitle>Aromoshelf, Full Stack Developer (sole backend developer)</SectionTitle>
             <SectionSubTitle>September 2025 — Present</SectionSubTitle>
-            <SectionContent>
-              Mobile application for managing and sharing personal fragrance collections, allowing users to create
-              virtual shelves, track usage and connect with other fragrance enthusiasts.
-            </SectionContent>
+            <SectionContent>Social mobile app for fragrance collectors.</SectionContent>
             <SectionList>
               <li>
-                • <strong>Sole backend developer</strong>, responsible for backend architecture and technical decisions.
+                • Designed the <strong>ranked feed</strong>: engagement-based scoring in a single PostgreSQL query,
+                cursor pagination and a Recommended / Newest switch.
               </li>
               <li>
-                • Develop and maintain backend services with <strong>TypeScript</strong> and <strong>NestJS</strong>,
-                using <strong>PostgreSQL</strong> and <strong>Redis</strong>.
+                • Moved Amazon and Rakuten affiliate calls to <strong>BullMQ</strong> with cluster-wide rate limits,
+                priorities and a Redis cache; integrated Rakuten from scratch as a new revenue channel and migrated
+                Amazon to the new Creators API, publishing both SDKs as internal npm packages.
               </li>
               <li>
-                • Actively develop the React Native application, implementing user-facing features alongside backend
-                functionality.
+                • Built a public <strong>SEO site</strong> on Next.js 16 with a NestJS API: ~16 page types, ISR,
+                locales, sitemap and JSON-LD.
               </li>
               <li>
-                • Design and implement features across the full stack, from database and API design to mobile UI and
-                client-side state management.
+                • Built business analytics: cohort retention, churn and recovery in raw SQL (CTEs, FILTER), UGC metrics
+                and a users-by-country map.
+              </li>
+              <li>
+                • Built a pseudonymised analytics export of ~2.4M rows to Parquet on S3: HMAC-hashed IDs, one consistent
+                REPEATABLE READ snapshot, keyset batching; plus a streaming “download my data” ZIP export.
+              </li>
+              <li>
+                • Added @mentions, comment replies, push settings, moderation and CI/CD with GitHub Actions and Docker;
+                built React Native features.
               </li>
             </SectionList>
             <SectionContent>
-              <strong>Stack:</strong> TypeScript, NestJS, PostgreSQL, Redis, React Native, React, React Query, MobX,
-              Tsyringe, Webpack, Jest, Docker, AWS, Firebase, Sentry, Amplitude
+              <strong>Stack:</strong> TypeScript, NestJS, PostgreSQL, TypeORM, Redis, BullMQ, React Native, Next.js,
+              MobX, Docker, AWS S3, Sentry
             </SectionContent>
           </SectionWrapper>
+
           <SectionWrapper>
-            <SectionTitle>Timeko, CodeTiburon, Full Stack Developer</SectionTitle>
+            <SectionTitle>Healthy Mind Tech LTD, Full Stack Developer (part-time)</SectionTitle>
+            <SectionSubTitle>December 2025 — September 2026</SectionSubTitle>
+            <SectionContent>B2B mental-wellbeing screening platform in a Turborepo monorepo.</SectionContent>
+            <SectionList>
+              <li>
+                • Implemented passwordless magic-link and Google / Facebook sign-in with <strong>better-auth</strong>,
+                including group-based signup.
+              </li>
+              <li>
+                • Built PDF result reports with <strong>react-pdf</strong> and transactional email templates with{' '}
+                <strong>react-email</strong>.
+              </li>
+              <li>• Built group and research management in the manager app, and the paywall in the screening app.</li>
+              <li>• Built the company website on Next.js and branded landing pages for enterprise clients.</li>
+            </SectionList>
+            <SectionContent>
+              <strong>Stack:</strong> TypeScript, Expo, Tamagui, tRPC, Hono, Drizzle, PostgreSQL, Next.js, Tailwind
+            </SectionContent>
+          </SectionWrapper>
+
+          <SectionWrapper>
+            <SectionTitle>CodeTiburon, Full Stack Developer</SectionTitle>
             <SectionSubTitle>August 2022 — September 2025</SectionSubTitle>
             <SectionContent>
-              All-in-one recruitment and HR management platform covering messaging, interview scheduling, contact
-              management and analytics.
+              <strong>Timeko</strong> — all-in-one recruitment and HR platform (messaging, interview scheduling,
+              contacts, analytics) on NestJS microservices.
             </SectionContent>
             <SectionList>
               <li>
-                • Developed and maintained <strong>React</strong> web applications and <strong>React Native </strong>
-                mobile applications.
+                • Added <strong>WhatsApp</strong> as a new candidate communication channel end to end: DB schema, a
+                separate microservice with queues, and the full chat UI.
               </li>
               <li>
-                • Developed <strong>Node.js</strong> and <strong>NestJS</strong> backend services within a{' '}
-                <strong>microservices</strong> architecture.
+                • Introduced <strong>Orval</strong> to generate typed API clients from OpenAPI, first on the frontend
+                and then for service-to-service calls.
+              </li>
+              <li>• Built the Timesheets module for multi-month part-time contracts.</li>
+              <li>
+                • Developed <strong>React</strong> web and <strong>React Native</strong> mobile features; worked with
+                PostgreSQL, MongoDB, Redis / BullMQ, Google Maps, Docker and AWS.
+              </li>
+            </SectionList>
+            <SectionContent>Other CodeTiburon projects:</SectionContent>
+            <SectionList>
+              <li>
+                • <strong>AccountBox WhatsApp bot (2024):</strong> Node.js bot on Azure with MSAL auth, secrets in Key
+                Vault, OpenTelemetry monitoring, Docker and Azure Pipelines.
               </li>
               <li>
-                • Worked with both <strong>PostgreSQL</strong> and <strong>MongoDB</strong> across the platform.
-              </li>
-              <li>
-                • Implemented asynchronous processing using <strong>Redis</strong> and <strong>BullMQ</strong>.
-              </li>
-              <li>• Integrated third-party services including WhatsApp Business Platform, and Google Maps Platform.</li>
-              <li>
-                • Worked with <strong>Docker</strong> and <strong>AWS</strong> as part of the application
-                infrastructure.
+                • <strong>Airbus Linkavie (2023):</strong> bootstrapped the new mobile web app: architecture, base
+                services, MUI theme and search.
               </li>
             </SectionList>
             <SectionContent>
               <strong>Stack:</strong> TypeScript, React, React Native, NestJS, PostgreSQL, MongoDB, Redis, BullMQ, MobX,
-              Redux, TypeDI, Material UI, Webpack, Vite, Jest, Docker, AWS
+              Redux, Material UI, Docker, AWS, Azure
             </SectionContent>
           </SectionWrapper>
 
           <SectionWrapper>
-            <SectionTitle>Help-Ukr, Frontend Developer</SectionTitle>
-            <SectionSubTitle>March 2022 — April 2022</SectionSubTitle>
-            <SectionContent>
-              Open-source Next.js application for collecting donations for Ukraine in Europe, featuring an interactive
-              map and donation tracking.
-            </SectionContent>
+            <SectionTitle>SoftDrive, Full Stack Developer</SectionTitle>
+            <SectionSubTitle>April 2016 — April 2022</SectionSubTitle>
             <SectionList>
               <li>
-                • Developed frontend functionality using <strong>React</strong> and <strong>Next.js</strong>.
+                • <strong>World I Love</strong> — social app with group chats and moderation: React Native, NestJS
+                GraphQL, MongoDB.
               </li>
               <li>
-                • Implemented interactive maps using <strong>React Leaflet</strong> and <strong>OpenStreetMap</strong>.
+                • <strong>SWS</strong> — online banking help desk: React, MobX.
               </li>
-              <li>• Worked with geographic data and distance calculations.</li>
+              <li>
+                • <strong>Help-Ukr</strong> — open-source donations map for Ukraine: Next.js, Leaflet.
+              </li>
+              <li>
+                • <strong>FeedMe Bot</strong> — Telegram food delivery with LiqPay payments: Node.js, MongoDB, React.
+              </li>
+              <li>
+                • <strong>Poster Debit Card</strong> — cashless POS for festivals: React with SSR, Express, GraphQL.
+              </li>
+              <li>
+                • <strong>Arendator</strong> — mall rental search with Google Maps: React, Express.
+              </li>
             </SectionList>
+          </SectionWrapper>
+          <SectionWrapper>
+            <SectionName>Projects</SectionName>
+            <SectionTitle>Real-time object tracking</SectionTitle>
+            <SectionSubTitle>2025 — 2026</SectionSubTitle>
             <SectionContent>
-              <strong>Stack:</strong> React, Next.js, React Leaflet, OpenStreetMap, Geolib, MobX, Material UI
-            </SectionContent>
-            <SectionContent>
-              <strong>Source code:</strong>{' '}
-              <a href="http://github.com/help-ukr/donations-management-app" className="underline">
-                github.com/help-ukr
+              NestJS telemetry over SSE with batched updates and KML / GeoJSON zones; a React map rendering thousands of
+              moving objects with WebGL (deck.gl + MapLibre) and Leaflet, with position interpolation and a virtualised
+              list.{' '}
+              <a href="https://github.com/appako/tracking" className="underline">
+                github.com/appako/tracking
               </a>
             </SectionContent>
           </SectionWrapper>
 
           <SectionWrapper>
-            <SectionTitle>SWS, Frontend Developer</SectionTitle>
-            <SectionSubTitle>November 2021 — February 2022</SectionSubTitle>
-            <SectionContent>
-              Online banking help desk platform for customer support and issue resolution.
-            </SectionContent>
-            <SectionList>
-              <li>
-                • Developed frontend features using <strong>React</strong> and <strong>Next.js</strong>.
-              </li>
-              <li>
-                • Worked with <strong>MobX</strong>, <strong>Tailwind</strong> and <strong>ISR</strong>.
-              </li>
-              <li>
-                • Implemented and maintained automated tests with <strong>Jest</strong>.
-              </li>
-            </SectionList>
-            <SectionContent>
-              <strong>Stack:</strong> React, Next.js, MobX, Tailwind, ISR, Jest, OpenAPI, Swagger, Webpack, Docker
-            </SectionContent>
-          </SectionWrapper>
-
-          <SectionWrapper>
-            <SectionTitle>World I Love, Full Stack Developer</SectionTitle>
-            <SectionSubTitle>September 2021 — January 2022</SectionSubTitle>
-            <SectionContent>
-              Mobile social networking application for messaging, group chats and photo sharing.
-            </SectionContent>
-            <SectionList>
-              <li>
-                • Developed mobile application functionality using <strong>React Native</strong>.
-              </li>
-              <li>
-                • Developed backend services using <strong>Node.js</strong> and <strong>NestJS</strong>.
-              </li>
-              <li>
-                • Worked with MongoDB, <strong>GraphQL</strong> and <strong>Apollo</strong>.
-              </li>
-              <li>
-                • Containerized application components using <strong>Docker</strong>.
-              </li>
-            </SectionList>
-            <SectionContent>
-              <strong>Stack:</strong> React Native, MobX, GraphQL, Node.js, NestJS, MongoDB, Apollo, Docker
-            </SectionContent>
-          </SectionWrapper>
-
-          {/* <div className="divide bg-gray-200 w-full h-0.25 mb-8" /> */}
-
-          <SectionWrapper>
-            <SectionTitle>FeedMe Bot, SoftDrive, Full Stack Developer</SectionTitle>
-            <SectionSubTitle>March 2020 — December 2020</SectionSubTitle>
-            <SectionContent>
-              Telegram food delivery application with an interactive web menu, delivery zones, order history, ratings
-              and feedback.
-            </SectionContent>
-            <SectionList>
-              <li>
-                • Developed backend functionality using <strong>Node.js</strong> and <strong>Koa</strong>.
-              </li>
-              <li>
-                • Developed the web interface using <strong>React</strong> and <strong>Material UI</strong>.
-              </li>
-              <li>
-                • Integrated the application with the <strong>Telegram Bot API</strong>.
-              </li>
-              <li>
-                • Worked with <strong>MongoDB</strong> and <strong>Docker</strong>.
-              </li>
-            </SectionList>
-            <SectionContent>
-              <strong>Stack:</strong> Node.js, Koa, MongoDB, React, Material UI, Docker, Telegram Bot API
-            </SectionContent>
-          </SectionWrapper>
-
-          <SectionWrapper>
-            <SectionTitle>Poster Debit Card, SoftDrive, Full Stack Developer</SectionTitle>
-            <SectionSubTitle>April 2018 — May 2019</SectionSubTitle>
-            <SectionContent>
-              Multi-POS frontend system providing cashless payment solutions for festivals, food courts and beach zones.
-            </SectionContent>
-            <SectionList>
-              <li>
-                • Developed frontend applications using <strong>React</strong> and <strong>MobX</strong>.
-              </li>
-              <li>
-                • Worked with <strong>Node.js</strong> and <strong>Express</strong> backend services.
-              </li>
-              <li>• Implemented server-side rendering and application infrastructure.</li>
-              <li>
-                • Worked with <strong>MongoDB</strong>, <strong>Redis</strong> and <strong>GraphQL</strong>.
-              </li>
-            </SectionList>
-            <SectionContent>
-              <strong>Stack:</strong> React, MobX, Material UI, SSR, Webpack, Node.js, Express, MongoDB, Redis, Apollo,
-              i18Next
-            </SectionContent>
-          </SectionWrapper>
-
-          <SectionWrapper>
-            <SectionTitle>Arendator, SoftDdrive, Full Stack Developer</SectionTitle>
-            <SectionSubTitle>April 2016 — November 2017</SectionSubTitle>
-            <SectionContent>
-              Single-page application for finding available spaces and rental opportunities in shopping malls.
-            </SectionContent>
-            <SectionList>
-              <li>
-                • Developed frontend functionality using <strong>React</strong>.
-              </li>
-              <li>
-                • Developed backend services using <strong>Node.js</strong> and <strong>Express</strong>.
-              </li>
-              <li>
-                • Implemented interactive functionality using <strong>Google Maps API</strong>.
-              </li>
-            </SectionList>
-            <SectionContent>
-              <strong>Stack:</strong> Node.js, Express, Keystone, Socket.io, React 15, Gulp, SCSS, Google Maps API
-            </SectionContent>
-          </SectionWrapper>
-          <SectionWrapper>
-            <SectionTitle>Electronics & Embedded Experience — SoftDrive</SectionTitle>
+            <SectionName>Electronics & Embedded — SoftDrive</SectionName>
             <SectionSubTitle>2012 — 2016 · Part-time, alongside university studies</SectionSubTitle>
             <SectionContent>
-              Started with PCB assembly and soldering, later progressing to <strong>PCB</strong> design in{' '}
-              <strong>Altium Designer</strong> and small-batch PCB manufacturing. Designed and prototyped custom boards
-              and developed basic <strong>C firmware for Arduino, STM32 and ESP</strong> platforms to test and validate
-              custom hardware. Worked with <strong>UART, I²C and SPI</strong> communication between microcontrollers and
-              peripheral devices.
+              <strong>PCB</strong> design in <strong>Altium Designer</strong> and small-batch manufacturing;{' '}
+              <strong>C firmware for Arduino, STM32 and ESP</strong>; <strong>UART, I²C and SPI</strong> communication
+              with peripherals.
             </SectionContent>
           </SectionWrapper>
 
@@ -291,10 +236,7 @@ export const Resume: FC = () => {
             <SectionName>Education</SectionName>
             <SectionTitle>Master, Oles Honchar Dnipro National University, Dnipro</SectionTitle>
             <SectionSubTitle>September 2010 — February 2016</SectionSubTitle>
-            <SectionContent>
-              Faculty of Physics, Electronics and Computer Systems, specialty Telecommunications and radio electronic
-              devices
-            </SectionContent>
+            <SectionContent>Telecommunications and radio electronic devices</SectionContent>
           </SectionWrapper>
         </MainWrapper>
       </ContentWrapper>

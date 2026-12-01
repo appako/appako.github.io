@@ -1,9 +1,19 @@
 @import 'tailwindcss';
 
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@media screen {
+  .print-header {
+    display: none;
+  }
+}
+
 @media print {
   @page {
     size: A4;
-    margin: 10mm;
+    margin: 0;
   }
 
   .page-wrapper {
@@ -16,14 +26,67 @@
     overflow: visible;
   }
 
+  .content-wrapper main {
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* One-column layout for print: the sidebar is replaced by a light header inside main */
+  .content-wrapper {
+    display: block;
+  }
+
+  .content-wrapper aside {
+    display: none;
+  }
+
+  .content-wrapper main {
+    width: 100%;
+  }
+
+  .print-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--color-gray-800);
+  }
+
+  .print-header h1 + div {
+    color: var(--color-blue-700);
+  }
+
+  .print-header a {
+    color: var(--color-blue-700);
+  }
+
+  .print-header-photo {
+    width: 84px;
+    height: 84px;
+    border-radius: 9999px;
+    object-fit: cover;
+  }
+
   .download-control {
     display: none !important;
   }
 
   .resume-section {
-    padding-top: 30px;
+    padding-top: 20px;
     margin-bottom: 10px;
+  }
+
+  .resume-section li,
+  .resume-section h2,
+  .resume-section > div {
     break-inside: avoid;
     page-break-inside: avoid;
+  }
+
+  .resume-section h2,
+  .resume-section > div:has(+ div),
+  .resume-section > div:has(+ ul) {
+    break-after: avoid;
+    page-break-after: avoid;
   }
 }
